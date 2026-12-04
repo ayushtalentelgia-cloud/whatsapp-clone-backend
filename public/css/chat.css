@@ -12232,14 +12232,16 @@ a:hover {
 
     min-width: 150px;
 
-    background: #fff;
+    background: #211936;
+
+    border: 1px solid rgba(168, 85, 247, 0.25);
 
     border-radius: 12px;
 
     padding: 6px;
 
     box-shadow:
-        0 8px 25px rgba(0,0,0,.15);
+        0 8px 25px rgba(0,0,0,.35);
 
     display: none;
 
@@ -12274,7 +12276,7 @@ a:hover {
 
     cursor: pointer;
 
-    color: #d93025;
+    color: #f87171;
 
     font-size: 14px;
 
@@ -12282,7 +12284,7 @@ a:hover {
 
 .chat-delete-option:hover {
 
-    background: #fff1f1;
+    background: rgba(239, 68, 68, 0.14);
 
 }
 
