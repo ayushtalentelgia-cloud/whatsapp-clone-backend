@@ -1,4 +1,5 @@
 const User = require("../models/User");
+const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const PendingRegistration = require("../models/PendingRegistration");
@@ -669,6 +670,51 @@ const loginUser = async (req, res) => {
 // GET PROFILE
 // =========================================
 
+
+// =========================================
+// GET PUBLIC PROFILE
+// =========================================
+
+const getPublicProfile = async (req, res) => {
+    try {
+        const { userId } = req.params;
+
+        if (!mongoose.isValidObjectId(userId)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid profile link."
+            });
+        }
+
+        const user = await User.findById(userId)
+            .select("name profilePic about");
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "Profile not found."
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            user: {
+                _id: user._id,
+                name: user.name,
+                profilePic: user.profilePic,
+                about: user.about
+            }
+        });
+    } catch (error) {
+        console.error("Public Profile Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to load profile."
+        });
+    }
+};
+
 const getProfile = async (req, res) => {
 
     try {
@@ -986,6 +1032,74 @@ const addContact = async (req, res) => {
 
     }
 
+};
+
+// =========================================
+// ADD CONTACT BY USER ID (VIBECARD)
+// =========================================
+
+const addContactByUserId = async (req, res) => {
+    try {
+        const { userId } = req.body;
+
+        if (!userId || !mongoose.isValidObjectId(userId)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid user ID."
+            });
+        }
+
+        if (userId === req.user._id.toString()) {
+            return res.status(400).json({
+                success: false,
+                message: "You cannot add yourself."
+            });
+        }
+
+        const contactUser = await User.findById(userId)
+            .select("name phone");
+
+        if (!contactUser) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found."
+            });
+        }
+
+        const user = await User.findById(req.user._id);
+
+        const alreadyExists = user.contacts.some(
+            contact => contact.user &&
+                contact.user.toString() === userId
+        );
+
+        if (alreadyExists) {
+            return res.status(409).json({
+                success: false,
+                message: "Contact already exists."
+            });
+        }
+
+        user.contacts.push({
+            name: contactUser.name,
+            phone: contactUser.phone,
+            user: contactUser._id
+        });
+
+        await user.save();
+
+        return res.status(201).json({
+            success: true,
+            message: "Contact added successfully."
+        });
+    } catch (error) {
+        console.error("Add Contact By User ID Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to add contact."
+        });
+    }
 };
 
 // =========================================
@@ -1521,11 +1635,14 @@ module.exports = {
 
     getProfile,
 
+    getPublicProfile,
+
     updateProfile,
 
     uploadProfilePicture,
 
     addContact,
+    addContactByUserId,
 
     getContacts,
 

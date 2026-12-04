@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeCard | VibeChat</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            font-family: Arial, sans-serif;
+            color: #ffffff;
+            background: linear-gradient(135deg, #100d25, #211443, #101827);
+        }
+
+        .profile-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 36px 28px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 24px;
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+            backdrop-filter: blur(15px);
+        }
+
+        .brand {
+            margin-bottom: 30px;
+            color: #c4a5ff;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border: 3px solid #a78bfa;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #30264c;
+        }
+
+        h1 {
+            margin-bottom: 12px;
+            font-size: 26px;
+        }
+
+        .about {
+            min-height: 44px;
+            color: #d1c9e8;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .connect-message {
+            margin-top: 28px;
+            color: #a99cce;
+            font-size: 13px;
+        }
+
+        .status {
+            margin-top: 24px;
+            color: #d1c9e8;
+            font-size: 14px;
+        }
+
+        .add-contact-btn {
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .add-contact-btn:hover {
+            opacity: 0.9;
+        }
+
+        .add-contact-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .contact-message {
+            min-height: 20px;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        .footer {
+            margin-top: 28px;
+            color: #897da9;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <main class="profile-card">
+        <div class="brand">VibeChat</div>
+
+        <img
+            id="profilePhoto"
+            class="profile-photo"
+            src="https://placehold.co/120x120/30264c/ffffff?text=VC"
+            alt="Profile photo"
+        >
+
+        <h1 id="profileName">Loading profile...</h1>
+
+        <p id="profileAbout" class="about"></p>
+
+        <p id="profileStatus" class="status">
+            Please wait while we load this profile.
+        </p>
+
+        <button type="button" id="addContactBtn" class="add-contact-btn">
+            Add Contact
+        </button>
+
+        <p id="contactMessage" class="contact-message" role="status"></p>
+
+        <p class="connect-message">
+            Connect and share your vibe on VibeChat.
+        </p>
+
+        <div class="footer">Powered by VibeChat</div>
+    </main>
+
+    <script>
+        (async function loadPublicProfile() {
+            const profileName = document.getElementById("profileName");
+            const profileAbout = document.getElementById("profileAbout");
+            const profilePhoto = document.getElementById("profilePhoto");
+            const profileStatus = document.getElementById("profileStatus");
+
+            const userId = window.location.pathname.split("/").filter(Boolean).pop();
+
+            if (!userId) {
+                profileName.textContent = "Profile not found";
+                profileStatus.textContent = "Invalid profile link.";
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    `/api/users/public/${encodeURIComponent(userId)}`
+                );
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success || !data.user) {
+                    throw new Error(data.message || "Unable to load profile.");
+                }
+
+                const user = data.user;
+
+                profileName.textContent = user.name || "VibeChat User";
+                profileAbout.textContent =
+                    user.about || "Hey there! I am using VibeChat.";
+
+                if (user.profilePic) {
+                    profilePhoto.src = user.profilePic;
+                }
+
+                profileStatus.textContent = "";
+            } catch (error) {
+                console.error("Public profile error:", error);
+                profileName.textContent = "Profile unavailable";
+                profileAbout.textContent = "";
+                profileStatus.textContent =
+                    error.message || "Unable to load this profile.";
+            }
+        })();
+    </script>
+
+    <script>
+        document.getElementById("addContactBtn").addEventListener("click", async function () {
+            const button = this;
+            const message = document.getElementById("contactMessage");
+            const token = localStorage.getItem("token");
+            const userId = window.location.pathname.split("/").filter(Boolean).pop();
+
+            if (!token) {
+                message.textContent = "Please log in to add this contact.";
+                message.style.color = "#fbbf24";
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = "Adding...";
+            message.textContent = "";
+
+            try {
+                const response = await fetch("/api/users/contact/by-id", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + token
+                    },
+                    body: JSON.stringify({ userId })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Unable to add contact.");
+                }
+
+                message.textContent = data.message || "Contact added successfully.";
+                message.style.color = "#86efac";
+                button.textContent = "Contact Added";
+            } catch (error) {
+                message.textContent = error.message;
+                message.style.color = "#fca5a5";
+                button.textContent = "Add Contact";
+                button.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

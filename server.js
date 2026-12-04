@@ -18,6 +18,7 @@ const statusRoutes = require("./routes/statusRoutes");
 const postRoutes = require("./routes/postRoutes");
 const gameStatsRoutes = require("./routes/gameStatsRoutes");
 const aiRoutes = require("./routes/aiRoutes");
+const savedItemRoutes = require("./routes/savedItemRoutes");
 
 // Socket
 const socketHandler = require("./socket/socket");
@@ -193,6 +194,10 @@ app.use(express.urlencoded({
 
 app.use(express.static("public"));
 
+app.get("/profile/:userId", (req, res) => {
+    res.sendFile(__dirname + "/public/profile.html");
+});
+
 // =========================================
 // ROOT
 // =========================================
@@ -272,6 +277,11 @@ app.use(
 app.use(
     "/api/ai",
     aiRoutes
+);
+
+app.use(
+    "/api/vault",
+    savedItemRoutes
 );
 
 

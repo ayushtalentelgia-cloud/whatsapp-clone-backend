@@ -19,11 +19,14 @@ const {
 
     getProfile,
 
+    getPublicProfile,
+
     updateProfile,
 
     uploadProfilePicture,
 
     addContact,
+    addContactByUserId,
 
     getContacts,
 
@@ -137,6 +140,13 @@ router.post(
     addContact
 );
 
+// Add Contact By User ID (VibeCard)
+router.post(
+    "/contact/by-id",
+    protect,
+    addContactByUserId
+);
+
 
 // Get Contacts
 
@@ -150,6 +160,14 @@ router.get(
 // =========================================
 // USERS
 // =========================================
+
+
+// Public Profile
+
+router.get(
+    "/public/:userId",
+    getPublicProfile
+);
 
 
 // Search Users

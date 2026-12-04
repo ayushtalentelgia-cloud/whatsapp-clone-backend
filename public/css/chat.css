@@ -15332,3 +15332,167 @@ body {
     border-color: rgba(128, 128, 128, 0.65);
     text-decoration: none;
 }
+
+
+/* =========================================
+   VIBECARD PREMIUM STYLES
+========================================= */
+
+.vibecard-section {
+    width: 100%;
+    margin-top: 28px;
+    padding: 20px;
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    border-radius: 20px;
+    background: linear-gradient(145deg, #17152b, #111827);
+    color: #ffffff;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+}
+
+.vibecard-heading {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.vibecard-heading h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.vibecard-heading p {
+    margin: 6px 0 0;
+    color: #aaa5c2;
+    font-size: 13px;
+}
+
+.vibecard-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+    text-align: center;
+}
+
+.vibecard-qr {
+    width: 190px;
+    min-height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #222222;
+}
+
+.vibecard-qr canvas,
+.vibecard-qr img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.vibecard-qr-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #777777;
+    font-size: 12px;
+}
+
+.vibecard-qr-placeholder i {
+    font-size: 65px;
+    color: #777777;
+}
+
+.vibecard-content > h3 {
+    margin: 2px 0 0;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.vibecard-content > p {
+    max-width: 100%;
+    margin: 0;
+    color: #b9b4ca;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.vibecard-link {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.vibecard-link input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    border-radius: 11px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+    font-size: 12px;
+}
+
+.vibecard-link input:focus {
+    border-color: #a78bfa;
+}
+
+.vibecard-actions {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.vibecard-actions button {
+    flex: 1;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 12px 9px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 11px;
+    background: linear-gradient(135deg, #7c3aed, #5b4bdb);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.vibecard-actions button:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+.vibecard-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@media (max-width: 480px) {
+    .vibecard-section {
+        padding: 16px 12px;
+    }
+
+    .vibecard-actions {
+        flex-direction: column;
+    }
+
+    .vibecard-actions button {
+        width: 100%;
+        min-height: 42px;
+    }
+}
+
+/* END VIBECARD PREMIUM STYLES */

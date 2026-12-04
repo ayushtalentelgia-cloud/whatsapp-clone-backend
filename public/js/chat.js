@@ -18202,3 +18202,111 @@ if (confirmForwardMessageBtn) {
 
     console.log("Ayu AI chat panel initialized.");
 })();
+
+
+// =========================================
+// VIBECARD QR AND SHARING
+// =========================================
+
+(() => {
+    const qrContainer = document.getElementById("vibeCardQr");
+    const nameElement = document.getElementById("vibeCardName");
+    const aboutElement = document.getElementById("vibeCardAbout");
+    const linkInput = document.getElementById("vibeCardProfileLink");
+    const copyButton = document.getElementById("copyVibeCardLink");
+    const shareButton = document.getElementById("shareVibeCard");
+
+    if (!qrContainer || !nameElement || !aboutElement ||
+        !linkInput || !copyButton || !shareButton) {
+        console.warn("VibeCard: required elements are missing.");
+        return;
+    }
+
+    if (!currentUser || !currentUser._id) {
+        console.warn("VibeCard: current user ID is unavailable.");
+        return;
+    }
+
+    const profileUrl =
+        `${window.location.origin}/profile/${encodeURIComponent(currentUser._id)}`;
+
+    linkInput.value = profileUrl;
+    nameElement.textContent = currentUser.name || "VibeChat User";
+    aboutElement.textContent =
+        currentUser.about || "Hey there! I am using VibeChat.";
+
+    if (typeof QRCode === "undefined") {
+        qrContainer.innerHTML =
+            '<div class="vibecard-qr-placeholder">' +
+            '<i class="fas fa-triangle-exclamation"></i>' +
+            '<span>QR library could not load</span>' +
+            '</div>';
+
+        console.error("VibeCard: QRCode library is unavailable.");
+    } else {
+        qrContainer.innerHTML = "";
+
+        new QRCode(qrContainer, {
+            text: profileUrl,
+            width: 166,
+            height: 166,
+            colorDark: "#17152b",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+    }
+
+    copyButton.addEventListener("click", async () => {
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(profileUrl);
+            } else {
+                linkInput.focus();
+                linkInput.select();
+
+                const copied = document.execCommand("copy");
+
+                if (!copied) {
+                    throw new Error("Copy is not supported by this browser.");
+                }
+            }
+
+            if (typeof showVibeToast === "function") {
+                showVibeToast("Profile link copied successfully.");
+            } else {
+                alert("Profile link copied successfully.");
+            }
+        } catch (error) {
+            console.error("VibeCard copy error:", error);
+            alert("Unable to copy link. Please copy it manually.");
+        }
+    });
+
+    shareButton.addEventListener("click", async () => {
+        const shareData = {
+            title: `${currentUser.name || "My"}'s VibeCard`,
+            text: "Connect with me on VibeChat!",
+            url: profileUrl
+        };
+
+        try {
+            if (navigator.share) {
+                await navigator.share(shareData);
+            } else if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(profileUrl);
+                alert("Sharing is unavailable. Profile link copied instead.");
+            } else {
+                linkInput.focus();
+                linkInput.select();
+                alert("Please copy your profile link manually.");
+            }
+        } catch (error) {
+            if (error.name !== "AbortError") {
+                console.error("VibeCard share error:", error);
+                alert("Unable to share profile.");
+            }
+        }
+    });
+
+    console.log("VibeCard initialized.");
+})();

@@ -1779,6 +1779,52 @@ title="Menu"
 
             </div>
 
+            <!-- VIBECARD -->
+            <section class="vibecard-section" id="vibeCardSection">
+
+                <div class="vibecard-heading">
+                    <h3>My VibeCard</h3>
+                    <p>Your personal VibeChat identity</p>
+                </div>
+
+                <div class="vibecard-content">
+
+                    <div class="vibecard-qr" id="vibeCardQr">
+                        <div class="vibecard-qr-placeholder">
+                            <i class="fas fa-qrcode"></i>
+                            <span>QR code will appear here</span>
+                        </div>
+                    </div>
+
+                    <h3 id="vibeCardName">Loading...</h3>
+                    <p id="vibeCardAbout">Your VibeChat profile</p>
+
+                    <div class="vibecard-link">
+                        <input
+                            type="text"
+                            id="vibeCardProfileLink"
+                            readonly
+                            placeholder="Your profile link"
+                        >
+                    </div>
+
+                    <div class="vibecard-actions">
+                        <button type="button" id="copyVibeCardLink">
+                            <i class="fas fa-copy"></i>
+                            Copy Link
+                        </button>
+
+                        <button type="button" id="shareVibeCard">
+                            <i class="fas fa-share-alt"></i>
+                            Share Profile
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+            <!-- END VIBECARD -->
+
         </div>
 
     </div>
@@ -2374,6 +2420,8 @@ title="Menu"
 
 </div>
 
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 
 <script src="/socket.io/socket.io.js"></script>
 
