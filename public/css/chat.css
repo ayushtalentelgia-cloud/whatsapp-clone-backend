@@ -15498,3 +15498,119 @@ body {
 }
 
 /* END VIBECARD PREMIUM STYLES */
+\n/* VIBECHAT GAME INVITE MODAL REDESIGN */
+
+/* VIBECHAT GAME INVITE MODAL REDESIGN */
+.game-invite-overlay {
+    background: rgba(7, 5, 20, .78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 18px;
+}
+.game-invite-modal {
+    width: min(460px, 100%);
+    max-height: min(82vh, 680px);
+    overflow: hidden;
+    background: linear-gradient(145deg, #19162f, #100e20);
+    border: 1px solid rgba(190, 150, 255, .24);
+    border-radius: 22px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .48), 0 0 35px rgba(139, 70, 255, .12);
+    color: #f8f5ff;
+}
+.game-invite-header {
+    padding: 23px 22px 19px;
+    border-bottom: 1px solid rgba(255, 255, 255, .09);
+}
+.game-invite-header h3 {
+    color: #fff;
+    font-size: 19px;
+    font-weight: 750;
+    letter-spacing: -.3px;
+}
+.game-invite-header p {
+    color: #b9b1d0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+.game-invite-close {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    background: rgba(255,255,255,.07);
+    color: #eee8ff;
+    transition: .2s ease;
+}
+.game-invite-close:hover {
+    background: rgba(255,255,255,.15);
+    transform: rotate(90deg);
+}
+.game-contacts-list {
+    max-height: 55vh;
+    padding: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #68509a transparent;
+}
+.game-contact-item {
+    padding: 13px;
+    margin-bottom: 7px;
+    border: 1px solid transparent;
+    border-radius: 15px;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.game-contact-item:hover {
+    background: rgba(157, 104, 255, .11);
+    border-color: rgba(177, 132, 255, .2);
+    transform: translateY(-1px);
+}
+.game-contact-user img {
+    width: 44px;
+    height: 44px;
+    border: 2px solid rgba(190, 150, 255, .35);
+}
+.game-contact-user strong {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 650;
+}
+.game-contact-user span {
+    color: #b9b1d0;
+    font-size: 11px;
+}
+.game-invite-contact-btn {
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 12px;
+    padding: 9px 17px;
+    background: linear-gradient(110deg, #7542e8, #d044c5);
+    color: #fff;
+    box-shadow: 0 5px 16px rgba(137, 65, 220, .24);
+    font-size: 12px;
+    font-weight: 700;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.game-invite-contact-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(180, 65, 220, .36);
+}
+.game-invite-contact-btn:active {
+    transform: scale(.96);
+}
+.game-no-contacts,
+.game-contacts-loading {
+    color: #c4bbd9;
+    padding: 30px 15px;
+    text-align: center;
+    font-size: 13px;
+}
+@media (max-width: 480px) {
+    .game-invite-overlay { padding: 12px; }
+    .game-invite-modal { border-radius: 18px; max-height: 85vh; }
+    .game-invite-header { padding: 19px 17px 16px; }
+    .game-contacts-list { padding: 9px; }
+    .game-contact-item { padding: 11px 9px; gap: 8px; }
+    .game-invite-contact-btn { padding: 8px 12px; }
+}
